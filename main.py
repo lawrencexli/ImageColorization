@@ -13,7 +13,7 @@ SUPPORTED_EXTENSIONS = {"jpeg", "jpg", "png"}
 SIZE = 256
 
 device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-model = torch.load("saved_weights/unet_GAN_25k", map_location=device)
+model = torch.load("saved_weights/unet_GAN_25k", map_location=device, weights_only=False)
 
 def denormalize(img_norm):
     img_norm[:, :, 0] = (img_norm[:, :, 0] + 1.) * 50.
@@ -40,7 +40,7 @@ templates = Jinja2Templates(directory="templates")
 
 @app.get("/", response_class=HTMLResponse)
 async def read_item(request: Request):
-    return templates.TemplateResponse("index.html", {"request": request})
+    return templates.TemplateResponse(request, "index.html")
 
 # Inference endpoint
 @app.post("/predict/")

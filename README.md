@@ -49,6 +49,8 @@ The following are required dependencies for this project.
 
 ### Repository structure
 
+* `main.py`: FastAPI web app that colorizes an uploaded image. Uses `templates/` and `static/` for the page.
+* `requirements.txt`: Dependencies for the web app.
 * `dataset.py`: opens and preprocesses image dataset for training, converts images to Lab colorspace. 
 * `model.py`: Builds UNet generator and conditional discriminator model.
 * `pretrain.py`: Pretrains UNet generator through supervised learning.
@@ -69,6 +71,30 @@ The following are required dependencies for this project.
 6. You should see that a final weight file is generated alongside with a `.pkl` file storing all evaluation metrics tracking in `saved_weights/`. 
 7. Use `PlotResult.ipynb` to plot the evaluation metrics over epochs and them under `evaluation_plots/`. Loads the performance tracker dictionary pickle file from `saved_weights/`.
 8. Use `ImageColorization.ipynb` to visualize colored samples from your dataset and perform evaluation. Loads the generator UNet model with trained weights from `saved_weights/` and generate `result.png` file for colorization result. 
+
+### Web app
+
+The web app loads the trained model from `saved_weights/unet_GAN_25k`, so you do not need the dataset or any training to run it. It was tested with Python 3.11 on Windows, on CPU.
+
+1. Install the dependencies from the root of this repository. A virtual environment is recommended, because the versions are pinned.
+
+   ```
+   pip install -r requirements.txt
+   ```
+
+2. Start the server from the same directory.
+
+   ```
+   uvicorn main:app --reload
+   ```
+
+3. Open http://127.0.0.1:8000 and upload a `.jpg`, `.jpeg` or `.png` image. The API documentation is at http://127.0.0.1:8000/docs.
+
+To call the API directly:
+
+```
+curl -F "file=@custom_image/test_1.jpg" http://127.0.0.1:8000/predict/ -o result.jpg
+```
 
 ### Attributes
 
